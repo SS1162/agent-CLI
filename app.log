@@ -1,0 +1,53 @@
+2026-03-08 00:12:38,938 [INFO] Gradio UI shut down
+2026-03-08 00:13:01,406 [INFO] Application starting up
+2026-03-08 00:13:01,542 [INFO] GROQ_API_KEY loaded successfully
+2026-03-08 00:13:05,067 [INFO] System prompt loaded from C:\Users\1\Dropbox\My PC (DESKTOP-R5RADSP)\Desktop\קורס AI\lesson 2\cli-agent\prompt_level_1.txt
+2026-03-08 00:13:08,226 [INFO] Launching Gradio UI
+2026-03-08 00:13:10,441 [INFO] HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+2026-03-08 00:13:13,509 [INFO] HTTP Request: GET http://127.0.0.1:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2026-03-08 00:13:13,618 [INFO] HTTP Request: HEAD http://127.0.0.1:7860/ "HTTP/1.1 200 OK"
+2026-03-08 00:13:15,455 [INFO] HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-initiated-analytics "HTTP/1.1 200 OK"
+2026-03-08 00:13:19,466 [INFO] HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-launched-telemetry "HTTP/1.1 200 OK"
+2026-03-08 00:14:38,364 [INFO] User input: איך אני יכולה למצוא את מיקומו של הקובץ app.txt במחשב שלי?
+2026-03-08 00:14:43,999 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:14:44,393 [INFO] LLM response: dir /s /b app.txt
+2026-03-08 00:19:03,064 [INFO] User input: איך אני אדע באיזה תיקייה אני נמצאת עכשיו
+?
+2026-03-08 00:19:03,473 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:19:03,482 [INFO] LLM response: cd
+2026-03-08 00:43:57,903 [INFO] User input: "איך אני יכולה ליצור תיקייה חדשה בשם backup, ורק אם היצירה הצליחה, להעתיק אליה את כל קבצי ה-log מהתיקייה הנוכחית?"
+2026-03-08 00:43:58,429 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:43:58,449 [INFO] LLM response: mkdir backup && if %errorlevel%==0 copy *.log backup
+2026-03-08 00:50:38,459 [INFO] User input: "איך מוצאים את כל השורות בקובץ server.log שמכילות את המילה 'Error', אבל לא מכילות את המילה 'Ignore'?"
+2026-03-08 00:50:39,956 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:50:40,025 [INFO] LLM response: findstr /l /v "Ignore" server.log | findstr "Error"
+2026-03-08 00:51:42,051 [INFO] User input: איך אני מוצאת ב-PowerShell את כל התהליכים (Processes) שצורכים יותר מ-500MB זיכרון ומפסיקה אותם?"
+2026-03-08 00:51:42,588 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:51:42,634 [INFO] LLM response: Get-Process | Where-Object { $_.WorkingSet -gt 500MB } | Stop-Process -Force
+2026-03-08 00:53:22,693 [INFO] User input: "כתבי פקודה שמוחקת את כל הקבצים שמתחילים במילה 'Old' ומסתיימים ב-'.tmp' בתוך תיקייה ששמה הוא My Projects (עם רווח)."
+2026-03-08 00:53:23,031 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:53:23,035 [INFO] LLM response: del "My Projects"\Old*.tmp
+2026-03-08 00:53:52,946 [INFO] User input: \"איך משנים את הסיומת של כל קבצי ה-txt בתיקייה ל-bak, אבל רק לאלו שמתחילים באות 'a'?"
+2026-03-08 00:53:53,540 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 00:53:53,591 [INFO] LLM response: for %f in (a*.txt) do ren "%f" "%~nf.bak"
+2026-03-08 01:01:33,571 [INFO] User input: איך אני בודקת איזה תהליך (PID) משתמש כרגע בפורט 8080 ב-Windows?"
+2026-03-08 01:01:33,956 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:01:33,959 [INFO] LLM response: netstat -abno | findstr 8080
+2026-03-08 01:12:05,370 [INFO] User input: "איך אני מגדירה משתנה סביבה בשם APP_MODE לערך production רק עבור חלון ה-CMD הנוכחי, ואז מציגה אותו?"
+2026-03-08 01:12:05,939 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:12:05,981 [INFO] LLM response: set APP_MODE=production & echo %APP_MODE%
+2026-03-08 01:20:41,175 [INFO] User input: איך אני מוצאת ב-PowerShell את כל הקבצים בתיקייה C:\Logs שגדולים מ-100MB ומעבירה אותם לתיקייה D:\Archive?"
+2026-03-08 01:20:41,725 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:20:41,747 [INFO] LLM response: Get-ChildItem -Path C:\Logs -Recurse -File | Where-Object {$_.Length -gt 100MB} | Move-Item -Destination D:\Archive
+2026-03-08 01:21:40,630 [INFO] User input: איך אני יוצרת קובץ טקסט ריק חדש בשם Check & Test.txt (עם סימן ה-& והרווחים) דרך ה-CMD?"
+2026-03-08 01:21:41,011 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:21:41,052 [INFO] LLM response: type nul > "Check & Test.txt"
+2026-03-08 01:22:00,691 [INFO] User input: "איך אני מציגה ב-CMD רק את משתני הסביבה שמתחילים באות 'P'?"
+2026-03-08 01:22:01,046 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:22:01,056 [INFO] LLM response: set P
+2026-03-08 01:22:23,296 [INFO] User input: "איך אני נותנת למשתמש בשם Guest הרשאות 'קריאה בלבד' לקובץ secret.txt דרך שורת הפקודה?"
+2026-03-08 01:22:23,613 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:22:23,618 [INFO] LLM response: icacls secret.txt /grant Guest:R
+2026-03-08 01:22:56,824 [INFO] User input: בלי להתקין תוכנות חיצוניות, איך אני בודקת ב-CMD אם שני קבצים, file1.txt ו-file2.txt, הם זהים לחלוטין ברמת התוכן?
+2026-03-08 01:22:57,351 [INFO] HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-08 01:22:57,446 [INFO] LLM response: fc file1.txt file2.txt
